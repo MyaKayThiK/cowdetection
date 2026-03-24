@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Description</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='walk.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      left: 0; top: 0;
+      z-index: 10;
+      background: rgba(9,132,227,0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffeaa7;
+      width: 100%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: #ffeaa7;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+      padding-right: 40px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+      margin-top: 60px;
+      color:#ffeaa7;
+    }
+    h1 {
+      margin-bottom: 1.5rem;
+      text-align: center;
+      font-size: 2.2rem;
+      /* margin-bottom: 1.5rem; */
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Grid layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      justify-content: center;
+      width: 80%;
+    }
+
+    /* Card styles */
+    .card {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Overlay info */
+    .overlay {
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .card:hover .overlay {
+      opacity: 1;
+    }
+    .overlay ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    /* Attractive h2 styles */
+    .cow-title {
+      text-align: center;
+      margin: 10px 0;
+      font-size: 20px;
+      font-weight: bold;
+      background: #ffeaa7;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+      
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div style="font-size:20px"><strong>Cow Detection System</strong></div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" style="padding-right: 20px;">Home</a>
+      <a href="{{ url_for('detection_page') }}" style="padding-right: 20px;">Detection</a>
+      <a href="{{ url_for('information_page') }}" style="padding-right: 20px;">Information</a>
+      <a href="{{ url_for('dataset_page') }}" style="padding-right: 20px;">Dataset</a>
+      <a href="{{ url_for('analysis_page') }}" style="padding-right: 20px;">Analysis</a>
+      <a href="{{ url_for('about_page') }}" style="padding-right: 50px;">About</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>မြန်မာနိုင်ငံတွင်တွေ့ရသော နွားအမျိုးအစားများ</h1>
+
+    <div class="grid">
+      <!-- Card 1 -->
+      <div>
+        <h2 class="cow-title">Shwe Ni (နွားရွှေနီ)</h2>
+        <div class="card">
+          <img src="{{ url_for('static', filename='sn.jpg') }}" alt="Shwe Ni Cow">
+          <div class="overlay">
+            <ul>
+              <li>အရောင် – အနီရောင် သို့မဟုတ် အနီညိုရောင်</li>
+              <li>ထင်ရှားသောအရည်အသွေး – အပူဒဏ် ခံနိုင်၊ အလုပ်သန့်၊
+                     နို့နည်း၊ သားပေါက်ကောင်း</li>
+              <li>တွေ့ရသောဒေသ – မကွေး၊ မန္တလေး၊ စစ်ကိုင်း၊ ပဲခူး</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div>
+        <h2 class="cow-title">Pyar Sein (နွားပြာ/ နွားပြာစိမ်း)</h2>
+        <div class="card">
+          <img src="{{ url_for('static', filename='pyar.png') }}" alt="Pyar Sein Cow">
+          <div class="overlay">
+            <ul>
+              <li>အရောင် – အဖြူနု (ပြာနု)</li>
+              <li>ထင်ရှားသောအရည်အသွေး – သန်မာ၍ ထွန်ယက်အတွက်
+                     အကျိုးရှိ၊ နို့ထွက်နည်း</li>
+              <li>တွေ့ရသောဒေသ – ပဲခူး၊ အရှေ့ပိုင်းဒေသများ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div>
+        <h2 class="cow-title">Kyat (နွားချိတ်/နွားနက်)</h2>
+        <div class="card">
+          <img src="{{ url_for('static', filename='kyat1.png') }}" alt="Kyat Cow">
+          <div class="overlay">
+            <ul>
+              <li>အရောင် – အနက်ရောင် သို့မဟုတ် ညိုနက်ရောင်</li>
+              <li>ထင်ရှားသောအရည်အသွေး – ခန္ဓာကြီးမား၊ အသားထွက်
+                အတွက်သင့်တော်၊ အလုပ်လုပ်နိုင်</li>
+              <li>တွေ့ရသောဒေသ – စစ်ကိုင်း၊ မကွေး၊ တောင်ပိုင်း တချို့ဒေသများ</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div>
+        <h2 class="cow-title">Shwe Ni Kyat (နွားရွှေနီချိတ်)</h2>
+        <div class="card">
+          <img src="{{ url_for('static', filename='nikyat.png') }}" alt="Shwe Ni Kyat Cow">
+          <div class="overlay">
+            <ul>
+              <li>အရောင် – အနီနက်ရောစပ်</li>
+              <li>ထင်ရှားသောအရည်အသွေး – အပူဒဏ်ခံနိုင်၊ အသားထွက်
+                    အတွက်သင့်တော်</li>
+              <li>တွေ့ရသောဒေသ – အလယ်ပိုင်းဒေသ အများစု</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

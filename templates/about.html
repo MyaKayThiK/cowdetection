@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='walk.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      left: 0; top: 0;
+      z-index: 10;
+      background: rgba(9,132,227,0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffeaa7;
+      width: 100%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: #ffeaa7;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+      padding-right: 40px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin:0px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+      margin-top: 60px;
+      color:#ffeaa7;
+    }
+    h2 {
+        align-self: flex-start;
+        text-align: left;
+        margin:5px 0px;
+    }
+    ul {
+        align-self: flex-start;
+        text-align: left;
+        margin: 10px 0px;
+    }
+    
+    .box {
+        background: rgba(255, 255, 255, 0.05); /* optional nice box effect */
+        padding: 1rem;
+        border-radius: 10px;
+        margin-bottom: 1rem; 
+        width: 100%;
+    }
+    .side-by-side {
+        display: flex;
+        gap: 2rem;        /* space between the two boxes */
+        margin: .5rem 0;
+        width: 100%;
+    }
+
+    .side-by-side .box {
+        flex: 1;          /* make both equal width */
+        background: rgba(255, 255, 255, 0.05); /* optional nice box effect */
+        padding: 1rem;
+        border-radius: 10px;
+    }
+    #topBtn {
+        display: none;               /* Hidden by default */
+        position: fixed;
+        bottom: 20px;
+        right: 30px;
+        z-index: 99;                 /* Stay on top */
+        font-size: 16px;
+        border: none;
+        outline: none;
+        background: linear-gradient(90deg, #00c6ff, #0072ff);
+        color: white;
+        cursor: pointer;
+        padding: 12px 18px;
+        border-radius: 50px;
+        box-shadow: 0px 4px 6px rgba(0,0,0,0.3);
+        transition: 0.3s;
+        }
+
+        #topBtn:hover {
+        background: linear-gradient(90deg, #0072ff, #00c6ff);
+        }
+
+
+  </style>
+</head>
+<button onclick="topFunction()" id="topBtn" title="Go to top">↑ Top</button>
+
+<body>
+  <nav>
+    <div style="font-size:20px"><strong>Cow Detection System</strong></div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" style="padding-right: 20px;">Home</a>
+      <a href="{{ url_for('detection_page') }}" style="padding-right: 20px;">Detection</a>
+      <a href="{{ url_for('information_page') }}" style="padding-right: 20px;">Information</a>
+      <a href="{{ url_for('dataset_page') }}" style="padding-right: 20px;">Dataset</a>
+      <a href="{{ url_for('analysis_page') }}" style="padding-right: 20px;">Analysis</a>
+      <a href="{{ url_for('about_page') }}" style="padding-right: 50px;">About</a>
+    </div>
+  </nav>
+  <div class="container">
+    <h1>အကြောင်းအရာ</h1>
+
+    <!-- Summary Section -->
+    <div class="box">
+        <h2>အကျဉ်းချုပ်</h2>
+        <ul>
+            <li>ဤစနစ်သည် ဓာတ်ပုံများနှင့် ဗီဒီယိုများမှ နွားများကို ရှာဖွေဖော်ထုတ်နိုင်ရန်အတွက် ဉာဏ်ရည်တုနည်းပညာကို အသုံးပြု၍ တည်ဆောက်ထားသည့် စနစ်တစ်ခု ဖြစ်ပါသည်။ </li>
+            <li>၎င်းသည် အရာဝတ္ထုရှာဖွေရေး မော်ဒယ်လ်(object detection model) ဖြစ်သော YOLOv8 နှင့်
+                transfer learning နည်းစနစ်တိုကို အခြေခံ၍ တည်ဆောက်ထားခြင်း ဖြစ်ပါသည်။</li>
+            <li>ကြိုတင်လေ့ကျင့်မှု ပြုလုပ်ထားပြီးဖြစ်သည့် မော်ဒယ်လ်အား နွားများပါဝင်သည့် ဒေတာအစုအဝေး (dataset) ဖြင့် ထပ်မံလေ့ကျင့်ပေးခြင်းအားဖြင့်၊ ဤစနစ်သည် နွားများကို တိကျစွာ ရှာဖွေဖော်ထုတ်နိုင်ပြီး ခေတ်မီသောမွေးမြူရေးစီမံခန့်ခွဲမှုအတွက်
+                အရေးပါသောအရာတစ်ခု ဖြစ်ပါသည်။</li>
+        </ul>
+    </div>
+    <!-- Purpose Section -->
+    <div class="side-by-side">
+        <div class="box">
+            <h2>ရည်ရွယ်ချက် (Purpose)</h2>
+            <ul>
+                <li>နွားများကို ဓာတ်ပုံများနှင့် ဗီဒီယိုများမှ အလိုအလျောက် ရှာဖွေဖော်ထုတ်ရန်</li>
+                <li>မွေးမြူရေးလုပ်ငန်းများကို ခေတ်မီအောင် စီမံခန့်ခွဲနိုင်ရန်</li>
+                <li>လုပ်သားအလျော့ကျစေရန် နှင့် အချိန်ကုန်သက်သာစေရန်</li>
+            </ul>
+        </div>
+        <div class="box">
+            <!-- Technologies Section -->
+            <h2>အသုံးပြုထားသော နည်းပညာများ (Technologies)</h2>
+            <ul>
+                <li>YOLOv8 (You Only Look Once version 8)</li>
+                <li>Transfer Learning</li>
+                <li>Python, Flask, HTML, CSS</li>
+            </ul>
+        </div>
+    </div>
+        <div class="box">
+            <h2>ကန့်သတ်ချက်များ (Limitations)</h2>
+            <ul>
+                <li>Offline အသုံးပြုနိုင်မှု: ဤစနစ်သည် အချိန်နှင့်တပြေးညီ တိုက်ရိုက်ရှာဖွေခြင်းကို လုပ်ဆောင်နိုင်ခြင်းမရှိဘဲ ကြိုတင်ရိုက်ကူးထားသော ဓာတ်ပုံများနှင့် ဗီဒီယိုများတွင်သာ လုပ်ဆောင်နိုင်ပါသည်။</li>
+                <li>ပတ်ဝန်းကျင်အခြေအနေပေါ် မူတည်မှု: ရှာဖွေဖော်ထုတ်မှု၏ တိကျမှုသည် အမျိုးမျိုးသောပတ်ဝန်းကျင်အခြေအနေများ (ဥပမာ lighting)ကြောင့် လျော့နည်းနိုင်ပါသည်။</li>
+                <li>ဒေတာအချက်အလက်အပေါ် စွမ်းဆောင်ရည်မူတည်မှု: စနစ်၏ ယုံကြည်စိတ်ချရမှုနှင့် စွမ်းဆောင်ရည်သည် မော်ဒယ်လ်ကို လေ့ကျင့်ရာတွင် အသုံးပြုသည့် အချက်အလက်များ၏ အရည်အသွေး၊ အရွယ်အစားနှင့် အမျိုးအသွေး စုံလင်မှုတိုအပေါ် များစွာမူတည်ပါသည်။</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h2>အနာဂတ် လမ်းညွှန်ချက်များ (Further Extensions)</h2>
+            <ul>
+                <li>အချိန်နှင့်တပြေးညီ တိုက်ရိုက်စောင့်ကြည့်မှု: တိုက်ရိုက်ဗီဒီယိုများကို စီမံဆောင်ရွက်နိုင်ရန် အဆင့်မြှင့်တင်နိုင်မည်ဖြစ်ပြီး၊ နွားများကို ချက်ချင်းစောင့်ကြည့်နိုင်စေမည်ဖြစ်ပါသည်။</li>
+                <li>ကျန်းမာရေးနှင့် အမူအကျင့်ခွဲခြမ်းစိတ်ဖြာမှု: အနာဂတ်တွင် နွားတစ်ကောင်၏ ရွေ့လျားမှုနှင့် အမူအကျင့်များကို ခွဲခြမ်းစိတ်ဖြာခြင်းဖြင့် ရောဂါ သိုမဟုတ် စိတ်ဖိစီးမှု၏ ကနဦးလက္ခဏာများကို ရှာဖွေနိုင်ပြီး၊ မွေးမြူသူများအား ပိုမိုလျင်မြန်စွာ အကူအညီပေးနိုင်မည်ဖြစ်ပါသည်။</li>
+                <li>ပိုမိုကျယ်ပြန့်စွာ အသုံးချနိုင်မှု: ဤစနစ်၏ စွမ်းဆောင်ရည်ကို ဆိတ် သိုမဟုတ် ကျွဲကဲ့သိုသော အခြားမွေးမြူရေးတိရစ္ဆာန်များကိုပါ စောင့်ကြည့်ရန် ချဲ့ထွင်နိုင်ပြီး၊ ကြီးမားသော ခြံများကို ထိရောက်စွာ စီမံခန့်ခွဲရန် မောင်းသူမဲ့လေယာဉ် (drone) များနှင့်လည်း အသုံးပြုနိုင်မည်ဖြစ်ပါသည်။</li>
+            </ul>
+        </div>
+        <div class="box">
+            <h2>ကျေးဇူးတင်လွှာ (Acknowledgment)</h2>
+            <ul>
+                <li>ဤစနစ်ကို open-source အဖွဲအစည်းမှ ပံ့ပိုးပေးသည့် ခေတ်မီဆန်းသစ်သော YOLOv8 မော်ဒယ်လ်ကို အသုံးပြု၍ တည်ဆောက်ထားပါသည်။</li>
+                <li>ဤစနစ်ကို တည်ဆောက်ရာတွင် လိုအပ်သော အကြံဉာဏ်များနှင့် အကြံပြုချက်များအားလုံးကို ပေးအပ်ခဲ့ကြသော ကျွန်ုပ်၏ကြီးကြပ်သူ (supervisor) နှင့် တွဲဖက်ကြီးကြပ်သူ (co-supervisor) များအား အထူးကျေးဇူးတင်ရှိပါသည်။</li>
+            </ul>
+        </div>
+</div>
+<script>
+// Get the button
+let mybutton = document.getElementById("topBtn");
+
+// Show the button when user scrolls down 200px
+window.onscroll = function() {
+  if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+    mybutton.style.display = "block";
+  } else {
+    mybutton.style.display = "none";
+  }
+};
+
+// Scroll to top when button is clicked
+function topFunction() {
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>

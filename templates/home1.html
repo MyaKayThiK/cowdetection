@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cow Detection - Home</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='walk.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      left: 0; top: 0;
+      z-index: 10;
+      background: rgba(9,132,227,0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffeaa7;
+      width: 100%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: #ffeaa7;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+      padding-right: 40px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      /* justify-content: center; */
+      height: calc(100vh - 70px);
+      margin-top: 60px;
+      color: #ffeaa7;
+    }
+
+    .logo img {
+      width: 120px;
+      margin-right: 15px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* margin-bottom: 1rem; */
+    }
+
+    h1 {
+      margin: 0.5rem 0;
+    }
+     h2 {
+      margin: 0.2rem 0;
+    }
+
+    .btn {
+      background: #2e86de;
+      color: #ffeaa7;
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+      margin:5rem;
+    }
+    .btn:hover {
+      background: #2162aa;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div style="font-size:20px"><strong>Cow Detection System</strong></div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" style="padding-right: 20px;">Home</a>
+      <a href="{{ url_for('detection_page') }}" style="padding-right: 20px;">Detection</a>
+      <a href="{{ url_for('information_page') }}" style="padding-right: 20px;">Information</a>
+      <a href="{{ url_for('dataset_page') }}" style="padding-right: 20px;">Dataset</a>
+      <a href="{{ url_for('analysis_page') }}" style="padding-right: 20px;">Analysis</a>
+      <a href="{{ url_for('about_page') }}" style="padding-right: 50px;">About</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="logo">
+      <img src="{{ url_for('static', filename='logo.png') }}" alt="University Logo">
+      <h1>University of Technology(Yatanarpon Cyber City)  </h1>
+      <img src="{{ url_for('static', filename='is.png') }}" alt="University Logo">
+    </div>
+    <h2>Department of Information Science</h2>
+    <h1>Welcome to Implementation of Cattle Detection System Using Transfer Learning with YOLOv8</h1>
+    <a href="{{ url_for('detection_page') }}" class="btn">Go to Detection</a>
+  </main>
+</body>
+</html>

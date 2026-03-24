@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dataset</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='walk.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      left: 0; top: 0;
+      z-index: 10;
+      background: rgba(9,132,227,0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffeaa7;
+      width: 100%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: #ffeaa7;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+      padding-right: 40px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem;
+      margin-top: 60px;
+      text-align: center;
+      color:#ffeaa7;
+    }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin:0px;
+    }
+    p {
+      font-size: 1.1rem;
+      max-width: 800px;
+      line-height: 1.6;
+    }
+
+    /* Dataset example grid */
+    .grid {
+      /* margin-top: 20px; */
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      width: 80%;
+      max-width: 1200px;
+    }
+
+    .card-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .card-title {
+      margin-bottom: 8px;
+      font-weight: bold;
+      font-size: 1rem;
+      color: #ffeaa7; /* light yellow for visibility */
+    }
+
+    .card {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease;
+      width: 100%;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img, .card video {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    ul {
+        align-self: flex-start;
+        text-align: left;
+        margin: 10px 0px;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div style="font-size:20px"><strong>Cow Detection System</strong></div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" style="padding-right: 20px;">Home</a>
+      <a href="{{ url_for('detection_page') }}" style="padding-right: 20px;">Detection</a>
+      <a href="{{ url_for('information_page') }}" style="padding-right: 20px;">Information</a>
+      <a href="{{ url_for('dataset_page') }}" style="padding-right: 20px;">Dataset</a>
+      <a href="{{ url_for('analysis_page') }}" style="padding-right: 20px;">Analysis</a>
+      <a href="{{ url_for('about_page') }}" style="padding-right: 50px;">About</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>ဒေတာစုဆောင်းခြင်း</h1>
+    <ul>
+      <li>ဓာတ်ပုံများနှင့် ဗွီဒီယိုများကို မွေးမြူရေးသုတေသနဦးစီးဌာန ၊ open sources များနှင့် ကိုယ်တိုင်ရိုက်ယူထားခြင်းဖြင့်လည်ကောင်း ဒေတာများကို စုဆောင်းထားပါသည်။</li>
+      <li>မွေးမြူရေး သုတေသနဦးစီးဌာနမှ ‌ရရှိ‌သော ဗွီဒီယိုများမှ ထုတ်ယူထားသော ဓာတ်ပုံများနှင့် ဓာတ်ပုံစုစုပေါင်း ၂၅၇၆ ကို အသုံးပြုထားပါသည် ။</li>
+      <li>ဓာတ်ပုံများကို LabelImg tool ကို အသုံးပြု၍ YOLO format ဖြင့် label ပြုလုပ်ထားပါသည်။</li>
+      <li>ဓာတ်ပုံများကို ၈၀% ကို training set အဖြစ်နှင့် ၂၀% ကို validation set အဖြစ် ခွဲထုတ်ထားပါသည်။</li>
+    </ul>
+
+    <h2 style="margin-top: 0px;">📷 ဥပမာပုံများနှင့် ဗွီဒီယိုများ</h2>
+    <div class="grid">
+      <!-- Example Image -->
+      <div class="card-wrapper">
+        <p class="card-title">နွားပုံ (Shwe Ni)</p>
+        <div class="card">
+          <img src="{{ url_for('static', filename='img13.jpg') }}" alt="Example Cow Image">
+        </div>
+      </div>
+
+      <!-- Example Image -->
+      <div class="card-wrapper">
+        <p class="card-title">နွားပုံ (Pyar Sein)</p>
+        <div class="card">
+          <img src="{{ url_for('static', filename='img3.jpg') }}" alt="Example Cow Image">
+        </div>
+      </div>
+
+      <!-- Example Video -->
+      <div class="card-wrapper">
+        <p class="card-title">နွားဗီဒီယို</p>
+        <div class="card">
+          <video controls>
+            <source src="{{ url_for('static', filename='outv3.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <!-- Example Video -->
+      <div class="card-wrapper">
+        <p class="card-title">နွားဗီဒီယို </p>
+        <div class="card">
+          <video controls>
+            <source src="{{ url_for('static', filename='v11.mp4') }}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

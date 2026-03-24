@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cow Detection System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navbar */
+    nav {
+      background: #0984e3;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-weight: bold;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+    }
+    h1{
+        margin: 1rem;
+    }
+    .upload-section {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .media-preview, .result-preview {
+      border: 2px dashed #ccc;
+      background: #3193f5;
+      padding: 1rem;
+      border-radius: 10px;
+      width: 300px;
+      min-height: 200px;
+      text-align: center;
+    }
+    .result-preview {
+      margin-top: 1rem;
+    }
+    video, img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      border-radius: 5px;
+    }
+    .buttons {
+      margin-top: 1rem;
+    }
+    .detect-btn {
+      background: #3193f5;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .detect-btn:hover {
+      background: #2162aa;
+    }
+    .cow-count {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #2162aa;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div><strong>Cow Detection System</strong></div>
+    <div>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('detection_page') }}">Detection</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Cow Detection</h1>
+    <form action="/detect" method="POST" enctype="multipart/form-data">
+      <div class="upload-section">
+        <!-- Upload Column -->
+        <div>
+          <label>Select Image or Video:</label><br/>
+          <input type="file" name="file" id="fileInput" accept="image/*,video/*" required><br/>
+
+          <div class="media-preview" id="previewBox">
+            {% if uploaded_file %}
+              {% if uploaded_file.lower().endswith('.mp4') or uploaded_file.lower().endswith('.mov') %}
+                <video controls>
+                  <source src="{{ url_for('static', filename='uploads/' + uploaded_file) }}" type="video/mp4" />
+                </video>
+              {% else %}
+                <img src="{{ url_for('static', filename='uploads/' + uploaded_file) }}" alt="Uploaded File" />
+              {% endif %}
+            {% else %}
+              <span>No file selected</span>
+            {% endif %}
+          </div>
+
+          <div class="buttons">
+            <button type="submit" class="detect-btn">Detect</button>
+          </div>
+        </div>
+
+        <!-- Detection Result Column -->
+        <div class="result-preview">
+          {% if result_type == 'image' and result_file %}
+            <img src="{{ url_for('static', filename='results/' + result_file) }}" alt="Detected Image" />
+          {% elif result_type == 'video' and result_file %}
+            <video controls>
+              <source src="{{ url_for('static', filename='results/' + result_file) }}" type="video/mp4" />
+              Your browser does not support the video tag.
+            </video>
+          {% else %}
+            <span>Run detection to see results here.</span>
+          {% endif %}
+
+          <!-- Display cow count -->
+          {% if cow_count is defined %}
+            <div class="cow-count">Cows Detected: {{ cow_count }}</div>
+          {% endif %}
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const previewBox = document.getElementById("previewBox");
+
+    fileInput.addEventListener("change", () => {
+      previewBox.innerHTML = "";  // clear
+
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const fileType = file.type;
+      const url = URL.createObjectURL(file);
+
+      if (fileType.startsWith("image")) {
+        const img = document.createElement("img");
+        img.src = url;
+        previewBox.appendChild(img);
+      } else if (fileType.startsWith("video")) {
+        const vid = document.createElement("video");
+        vid.src = url;
+        vid.controls = true;
+        previewBox.appendChild(vid);
+      } else {
+        previewBox.innerHTML = "Unsupported file type.";
+      }
+    });
+  </script>
+</body>
+</html>

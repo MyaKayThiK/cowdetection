@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cow Detection System</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: url("{{ url_for('static', filename='walk.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      position: relative;
+    }
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 0;
+    }
+    nav {
+      position: fixed;
+      left: 0; top: 0;
+      z-index: 10;
+      background: rgba(9,132,227,0.8);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #ffeaa7;
+      width: 100%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+    nav a {
+      color: #ffeaa7;
+      text-decoration: none;
+      font-weight: bold;
+      white-space: nowrap;
+      padding-right: 40px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1rem;
+      margin-top: 60px;
+      color: #ffeaa7;
+    }
+
+    h1 {
+      margin: 1rem;
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .upload-section {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .upload-column {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .preview-row {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .media-preview, .result-preview {
+      border: 2px dashed #ccc;
+      background: rgba(255,255,255,0.15);
+      border-radius: 15px;
+      width: 360px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      text-align: center;
+      backdrop-filter: blur(10px);
+    }
+
+    .media-preview img, .media-preview video,
+    .result-preview img, .result-preview video {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+
+
+    .buttons {
+      margin-top: 1rem;
+      align-self: flex-start;
+    }
+
+    .detect-btn {
+      background: #3193f5;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s ease;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.4);
+    }
+    .detect-btn:hover {
+      background: #2162aa;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <div style="font-size:20px"><strong>Cow Detection System</strong></div>
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}" style="padding-right: 20px;">Home</a>
+      <a href="{{ url_for('detection_page') }}" style="padding-right: 20px;">Detection</a>
+      <a href="{{ url_for('information_page') }}" style="padding-right: 20px;">Information</a>
+      <a href="{{ url_for('dataset_page') }}" style="padding-right: 20px;">Dataset</a>
+      <a href="{{ url_for('analysis_page') }}" style="padding-right: 20px;">Analysis</a>
+      <a href="{{ url_for('about_page') }}" style="padding-right: 50px;">About</a>
+    </div>
+  </nav>
+
+  
+  <div class="container">
+    <h1>Cow Detection</h1>
+    <form action="/detect" method="POST" enctype="multipart/form-data">
+    <div class="upload-section">
+      <!-- Upload + Preview + Button Column -->
+      <div class="upload-column">
+        <label>Select Image or Video:</label>
+        <input type="file" name="file" id="fileInput" accept="image/*,video/*" required>
+
+        <div class="preview-row">
+          <!-- Uploaded Preview -->
+          <div class="media-preview" id="previewBox">
+            {% if uploaded_file %}
+              {% if uploaded_file.lower().endswith('.mp4') or uploaded_file.lower().endswith('.mov') %}
+                <video controls>
+                  <source src="{{ url_for('static', filename='uploads/' + uploaded_file) }}" type="video/mp4" />
+                </video>
+              {% else %}
+                <img src="{{ url_for('static', filename='uploads/' + uploaded_file) }}" alt="Uploaded File" />
+              {% endif %}
+            {% else %}
+              <span>No file selected</span>
+            {% endif %}
+          </div>
+
+          <!-- Detection Result -->
+          <div class="result-preview" id="resultBox">
+            {% if result_type == 'image' and result_file %}
+              <img src="{{ url_for('static', filename='results/' + result_file) }}" alt="Detected Image" />
+            {% elif result_type == 'video' and result_file %}
+              <video controls>
+                <source src="{{ url_for('static', filename='results/' + result_file) }}" type="video/mp4" />
+              </video>
+            {% else %}
+              <span>Run detection to see results here.</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Detect Button -->
+        <div class="buttons">
+          <button type="submit" class="detect-btn">Detect</button>
+        </div>
+  </div>
+</div>
+
+
+    </form>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById("fileInput");
+    const previewBox = document.getElementById("previewBox");
+    const resultBox = document.getElementById("resultBox");
+
+    fileInput.addEventListener("change", () => {
+      previewBox.innerHTML = "";
+      resultBox.innerHTML = "<span>Run detection to see results here.</span>";
+
+      const file = fileInput.files[0];
+      if (!file) return;
+      const fileType = file.type;
+      const url = URL.createObjectURL(file);
+
+      if (fileType.startsWith("image")) {
+        const img = document.createElement("img");
+        img.src = url;
+        previewBox.appendChild(img);
+      } else if (fileType.startsWith("video")) {
+        const vid = document.createElement("video");
+        vid.src = url;
+        vid.controls = true;
+        previewBox.appendChild(vid);
+      } else {
+        previewBox.innerHTML = "Unsupported file type.";
+      }
+    });
+  </script>
+
+
+</body>
+</html>

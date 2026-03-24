@@ -1,0 +1,120 @@
+from flask import Flask, render_template, request
+import os
+import shutil
+import cv2
+import subprocess
+from ultralytics import YOLO
+
+app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'static/uploads'
+app.config['RESULT_FOLDER'] = 'static/results'
+
+# Load YOLOv8 model
+model = YOLO(r'C:\Users\User\Desktop\project\best (9).pt')
+
+# Ensure folders exist
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+os.makedirs(app.config['RESULT_FOLDER'], exist_ok=True)
+
+def resize_video(input_path, output_path, width=640):
+    cap = cv2.VideoCapture(input_path)
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    original_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
+    original_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    height = int(original_height * (width / original_width))
+    fourcc = cv2.VideoWriter_fourcc(*'mp4v')
+    out = cv2.VideoWriter(output_path, fourcc, fps, (width, height))
+
+    while True:
+        ret, frame = cap.read()
+        if not ret:
+            break
+        resized = cv2.resize(frame, (width, height))
+        out.write(resized)
+
+    cap.release()
+    out.release()
+
+def convert_to_mp4_ffmpeg(input_path, output_path):
+    ffmpeg_path = r'C:\Users\User\Desktop\project\ffmpeg-7.1.1-essentials_build\bin\ffmpeg.exe'
+    command = [
+        ffmpeg_path,
+        '-y',
+        '-i', input_path,
+        '-c:v', 'libx264',
+        '-preset', 'fast',
+        '-crf', '23',
+        '-pix_fmt', 'yuv420p',
+        output_path
+    ]
+    subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+
+@app.route('/', methods=['GET'])
+def index():
+    return render_template('index4.html')
+
+@app.route('/detect', methods=['POST'])
+def detect():
+    # Clear previous detection results
+    for f in os.listdir(app.config['RESULT_FOLDER']):
+        file_path = os.path.join(app.config['RESULT_FOLDER'], f)
+        if os.path.isfile(file_path):
+            os.remove(file_path)
+
+    file = request.files['file']
+    filename = file.filename
+    input_path = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+    file.save(input_path)
+
+    is_video = filename.lower().endswith(('.mp4', '.avi', '.mov'))
+
+    if is_video:
+        resized_path = os.path.join(app.config['UPLOAD_FOLDER'], 'resized_' + filename)
+        resize_video(input_path, resized_path, width=640)
+        source_path = resized_path
+    else:
+        source_path = input_path
+
+    # Run YOLO detection
+    results = model.predict(
+        source=source_path,
+        save=True,
+        save_txt=False,
+        conf=0.25,
+        iou=0.4,
+        retina_masks=False,
+        stream=False
+    )
+
+    save_dir = results[0].save_dir
+    files = os.listdir(save_dir)
+
+    video_files = [f for f in files if f.endswith('.avi')]
+    image_files = [f for f in files if f.endswith(('.jpg', '.png'))]
+
+    all_results = []
+
+    for avi in video_files:
+        avi_path = os.path.join(save_dir, avi)
+        mp4_filename = os.path.splitext(avi)[0] + '.mp4'
+        result_dst_path = os.path.join(app.config['RESULT_FOLDER'], mp4_filename)
+        convert_to_mp4_ffmpeg(avi_path, result_dst_path)
+        all_results.append({'type': 'video', 'file': mp4_filename})
+
+    for img in image_files:
+        src = os.path.join(save_dir, img)
+        dst = os.path.join(app.config['RESULT_FOLDER'], img)
+        shutil.copy(src, dst)
+        all_results.append({'type': 'image', 'file': img})
+
+    if not all_results:
+        return render_template('index4.html', error="No usable output was found.")
+
+    for r in all_results:
+        r['file'] = r['file'].replace('\\', '/')
+
+    return render_template('index4.html', results=all_results, uploaded_file=filename)
+
+
+if __name__ == '__main__':
+    app.run(debug=True)
